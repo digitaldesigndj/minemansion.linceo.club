@@ -1,0 +1,6 @@
+{
+  "name": "MansionCraft Architect",
+  "description": "Interactive 3D Minecraft mansion builder and command generator featuring automated redstone lighting, proximity piston doors, and ready-to-run datapack exports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
