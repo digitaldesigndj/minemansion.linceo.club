@@ -984,8 +984,17 @@ export function generateMansionBlueprint(config: MansionConfig): BlueprintResult
     });
     lampLocations.push({ x: lx, y: ly, z: lz, kind: 'interior' });
   }
-  // Chandelier chain to roof
-  setCell(0, yCeiling2, 3, 'minecraft:chain', 'trim', 'second', 0x475569);
+  // Chandelier chain to roof (renamed to iron_chain in Java 1.21.9 / 26+)
+  const chainBlock = config.version === '26+' ? 'minecraft:iron_chain' : 'minecraft:chain';
+  setCell(0, yCeiling2, 3, chainBlock, 'trim', 'second', 0x475569);
+  singles.push({
+    x: 0,
+    y: yCeiling2,
+    z: 3,
+    mcBlock: chainBlock,
+    phase: 'lighting',
+    label: 'Foyer chandelier suspension chain',
+  });
 
   // Room Ceiling Lamps (Ground Floor & Second Floor)
   const roomLampOffsets = [
@@ -1478,11 +1487,13 @@ export function generateMansionBlueprint(config: MansionConfig): BlueprintResult
 
   // Add helpful gamerule & welcome command
   if (config.doors === 'command_proximity' || config.lighting === 'command_time_grid') {
+    const gameruleName =
+      config.version === '26+' ? 'command_block_output' : 'commandBlockOutput';
     commands.unshift({
       id: 'setup-gamerule',
       phase: 'foundation',
       label: 'Silence command block chat spam',
-      command: 'gamerule commandBlockOutput false',
+      command: `gamerule ${gameruleName} false`,
       note: 'Recommended before placing automatic command blocks',
     });
   }

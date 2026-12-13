@@ -36,7 +36,7 @@ const DEFAULT_CONFIG: MansionConfig = {
   size: 'grand',
   lighting: 'command_time_grid',
   doors: 'command_proximity',
-  version: '1.21',
+  version: '26+',
   useRelativeCoords: true,
   origin: { x: 0, y: 64, z: 0 },
   ownerFilter: '',

@@ -77,8 +77,9 @@ export const CommandSuiteModal: React.FC<CommandSuiteModalProps> = ({
       const blob = await exportDatapackZip(blueprint, config);
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
+      const verTag = config.version === '26+' ? '26plus' : config.version;
       a.href = url;
-      a.download = `mansioncraft-${config.style}-${config.size}-mc${config.version}.zip`;
+      a.download = `mansioncraft-${config.style}-${config.size}-mc${verTag}.zip`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -139,7 +140,7 @@ export const CommandSuiteModal: React.FC<CommandSuiteModalProps> = ({
             <div className="flex items-center gap-2">
               <span className="text-xs font-medium text-slate-400">Java Edition</span>
               <div className="flex items-center gap-1 rounded-lg bg-slate-900 p-1">
-                {(['1.21', '1.20.4'] as McVersion[]).map((ver) => (
+                {(['26+', '1.21', '1.20.4'] as McVersion[]).map((ver) => (
                   <button
                     key={ver}
                     onClick={() => onChangeConfig({ version: ver })}
@@ -149,7 +150,7 @@ export const CommandSuiteModal: React.FC<CommandSuiteModalProps> = ({
                         : 'text-slate-400 hover:text-slate-200'
                     }`}
                   >
-                    {ver === '1.21' ? '1.21+' : '1.20.4'}
+                    {ver === '26+' ? '26.1+' : ver}
                   </button>
                 ))}
               </div>
@@ -294,7 +295,8 @@ export const CommandSuiteModal: React.FC<CommandSuiteModalProps> = ({
               <div>
                 <div className="mb-2 flex items-center justify-between text-xs text-slate-400">
                   <span>
-                    data/mansion/{config.version === '1.21' ? 'function' : 'functions'}/build.mcfunction
+                    data/mansion/{config.version === '1.20.4' ? 'functions' : 'function'}/build.mcfunction
+                    {config.version === '26+' && ' · pack.mcmeta min_format [101, 1]–200'}
                   </span>
                   <span className="tabular-nums">{mcfunctionText.split('\n').length} lines</span>
                 </div>

@@ -142,7 +142,10 @@ export const RedstoneGuideModal: React.FC<RedstoneGuideModalProps> = ({
                 grand portico faces toward you.
               </li>
               <li>
-                Make sure <code className="font-mono text-xs text-amber-300">/gamerule commandBlockOutput false</code>{' '}
+                Make sure{' '}
+                <code className="font-mono text-xs text-amber-300">
+                  /gamerule {config.version === '26+' ? 'command_block_output' : 'commandBlockOutput'} false
+                </code>{' '}
                 is active (included automatically in the export) to prevent repeating blocks from
                 flooding chat.
               </li>

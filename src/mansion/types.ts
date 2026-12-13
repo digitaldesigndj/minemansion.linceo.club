@@ -2,7 +2,7 @@ export type MansionStyle = 'oak_manor' | 'quartz_villa' | 'deepslate_citadel';
 export type MansionSize = 'compact' | 'grand' | 'estate';
 export type LightingSystem = 'daylight_redstone' | 'command_time_grid' | 'sculk_occupancy';
 export type DoorSystem = 'command_proximity' | 'piston_flush' | 'iron_airlock';
-export type McVersion = '1.21' | '1.20.4';
+export type McVersion = '26+' | '1.21' | '1.20.4';
 
 export interface MansionConfig {
   style: MansionStyle;
